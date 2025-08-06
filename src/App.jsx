@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faEye, faEyeSlash } from '@fortawesome/free-solid-svg-icons';
+import { faEye, faEyeSlash, faArrowLeft } from '@fortawesome/free-solid-svg-icons';
 import './App.css';
 
 function App() {
@@ -13,6 +13,7 @@ function App() {
   const [email, setEmail] = useState('');
   const [selectedSchool, setSelectedSchool] = useState('');
   const [escolas, setEscolas] = useState([]);
+  const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -35,7 +36,7 @@ function App() {
     setSelectedSchool(event.target.value);
   };
 
-  const validarFormulario = (e) => {
+  const validarFormulario = async (e) => {
     e.preventDefault();
   
     if (senha !== confirmaSenha) {
@@ -48,64 +49,99 @@ function App() {
       return;
     }
 
-    const novoAluno = {
-      nome,
-      email,
-      escola: selectedSchool,
-      dataCadastro: new Date().toISOString()
-    };
+    setLoading(true);
+    try {
+      const novoAluno = {
+        nome,
+        email,
+        escola: selectedSchool,
+        dataCadastro: new Date().toISOString()
+      };
 
-    const alunosSalvos = JSON.parse(localStorage.getItem('alunos')) || [];
-    localStorage.setItem('alunos', JSON.stringify([...alunosSalvos, novoAluno]));
-  
-    navigate('/telainicial');
+      const alunosSalvos = JSON.parse(localStorage.getItem('alunos')) || [];
+      localStorage.setItem('alunos', JSON.stringify([...alunosSalvos, novoAluno]));
+    
+      navigate('/telainicial');
+    } finally {
+      setLoading(false);
+    }
   };
 
+  const voltarParaInicio = () => navigate('/');
+  const irParaLogin = () => navigate('/entraraluno');
+
   return (
-    <div className="food-app-container">
-      <div className="food-background">
-        <div className="food-bubbles"></div>
-        <div className="food-stripes"></div>
+    <div className="signup-container">
+      <div className="signup-background">
+        <div className="floating-elements">
+          <div className="element">🍔</div>
+          <div className="element">🍟</div>
+          <div className="element">🥤</div>
+          <div className="element">🍕</div>
+          <div className="element">🌮</div>
+        </div>
       </div>
       
-      <div className="food-main-card">
-        <div className="food-brand-header">
-          <div className="food-logo">
-            <span className="food-icon">🍔</span>
-            <h1>FinnFood</h1>
+      <div className="signup-header">
+        <button className="back-button" onClick={voltarParaInicio}>
+          <FontAwesomeIcon icon={faArrowLeft} />
+        </button>
+        <h1>Criar Conta</h1>
+        <div></div>
+      </div>
+
+      <div className="signup-content">
+        <div className="brand-section">
+          <div className="brand-logo">
+            <span className="logo-icon">🍔</span>
+            <h2>FinnFood</h2>
           </div>
-          <p>Sua Cantina Delivery</p>
+          <p className="brand-subtitle">Crie sua conta e comece a pedir!</p>
         </div>
 
-        <form onSubmit={validarFormulario} className="food-login-form">
-          <h2>Criar Nova Conta</h2>
+        <div className="access-buttons">
+          <button
+            type="button"
+            className="access-btn active"
+          >
+            Acesso Aluno
+          </button>
+          <button
+            type="button"
+            className="access-btn"
+            onClick={() => navigate('/contaescola')}
+          >
+            Acesso Escola
+          </button>
+        </div>
 
-          <div className="food-input-group">
+        <form onSubmit={validarFormulario} className="signup-form">
+          <div className="input-container">
             <input
               type="text"
-              placeholder="Nome Completo"
+              placeholder="Digite seu nome completo"
               value={nome}
               onChange={(e) => setNome(e.target.value)}
+              className="form-input"
               required
               pattern="[A-Za-zÀ-ú\s]+"
             />
-            <span className="input-icon">👤</span>
           </div>
 
-          <div className="food-input-group">
+          <div className="input-container">
             <input
               type="email"
-              placeholder="Email"
+              placeholder="Digite seu email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
+              className="form-input"
               required
             />
-            <span className="input-icon">✉️</span>
           </div>
 
-          <div className="food-input-group">
+          <div className="input-container">
             <select 
-              className="food-select"
+              className="form-input"
               value={selectedSchool} 
               onChange={handleSchoolChange}
               required
@@ -117,74 +153,59 @@ function App() {
                 </option>
               ))}
             </select>
-            <span className="input-icon">🏫</span>
           </div>
 
-          <div className="food-input-group">
+          <div className="input-container">
             <input
               type={senhaVisivel ? "text" : "password"}
-              placeholder="Senha"
+              placeholder="Digite sua senha"
               value={senha}
               onChange={(e) => setSenha(e.target.value)}
+              className="form-input"
               required
             />
-            <span className="input-icon">
-              <FontAwesomeIcon
-                icon={senhaVisivel ? faEyeSlash : faEye}
-                onClick={mostrarSenha}
-              />
-            </span>
+            <button 
+              type="button" 
+              className="password-toggle"
+              onClick={mostrarSenha}
+            >
+              <FontAwesomeIcon icon={senhaVisivel ? faEyeSlash : faEye} />
+            </button>
           </div>
 
-          <div className="food-input-group">
+          <div className="input-container">
             <input
               type={confirmaSenhaVisivel ? "text" : "password"}
-              placeholder="Confirme sua Senha"
+              placeholder="Confirme sua senha"
               value={confirmaSenha}
               onChange={(e) => setConfirmaSenha(e.target.value)}
+              className="form-input"
               required
             />
-            <span className="input-icon">
-              <FontAwesomeIcon
-                icon={confirmaSenhaVisivel ? faEyeSlash : faEye}
-                onClick={mostrarConfirmaSenha}
-              />
-            </span>
+            <button 
+              type="button" 
+              className="password-toggle"
+              onClick={mostrarConfirmaSenha}
+            >
+              <FontAwesomeIcon icon={confirmaSenhaVisivel ? faEyeSlash : faEye} />
+            </button>
           </div>
 
-          <div className="food-options">
-            <label className="food-check">
-              <input type="checkbox" required />
-              <span className="checkmark"></span>
-              Concordo com os Termos de Serviço
-            </label>
-          </div>
-
-          <button type="submit" className="food-btn-primary">
-            Criar Conta
-            <span className="btn-icon">🚀</span>
+          <button 
+            type="submit" 
+            className={`signup-button ${loading ? 'loading' : ''}`}
+            disabled={loading}
+          >
+            {loading ? 'Criando conta...' : 'Criar Conta'}
           </button>
-
-          <div className="food-footer">
-            <p>Já tem conta? <Link to="/entraraluno" className="food-link">Entrar</Link></p>
-            <div className="food-social">
-              <button 
-                type="button"
-                className="food-access-btn"
-                onClick={() => navigate('/tab')}
-              >
-                Acesso Aluno
-              </button>
-              <button
-                type="button"
-                className="food-access-btn"
-                onClick={() => navigate('/contaescola')}
-              >
-                Acesso Escola
-              </button>
-            </div>
-          </div>
         </form>
+
+        <div className="login-section">
+          <p>Já tem uma conta?</p>
+          <button className="login-button" onClick={irParaLogin}>
+            Fazer login
+          </button>
+        </div>
       </div>
     </div>
   );
