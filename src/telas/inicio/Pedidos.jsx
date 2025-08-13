@@ -38,12 +38,15 @@ const Pedidos = () => {
       ) : (
         <div className="lista-pedidos">
           {pedidos.map((pedido, index) => {
-            const dataFormatada = pedido.dataPedido
+            const dataFormatada = pedido.data
+              ? new Date(pedido.data).toLocaleDateString()
+              : pedido.dataPedido
               ? new Date(pedido.dataPedido).toLocaleDateString()
               : 'Data não disponível';
-            const total = pedido.produtos
-              ? pedido.produtos.reduce((acc, produto) => acc + produto.preco * produto.quantidade, 0)
-              : 0;
+            const total = pedido.precoTotal || 
+              (pedido.produtos
+                ? pedido.produtos.reduce((acc, produto) => acc + produto.preco * produto.quantidade, 0)
+                : 0);
 
             return (
               <div className="pedido-card" key={pedido.numero || index}>

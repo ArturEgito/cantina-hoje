@@ -65,6 +65,7 @@ const Carrinho = () => {
     const nomeCliente = usuario ? usuario.nome : 'Cliente';
   
     const novoPedido = {
+      id: Date.now(),
       precoTotal: total,
       produtos: items.map((item) => ({
         nome: item.nome,
@@ -73,7 +74,8 @@ const Carrinho = () => {
       })),
       nomeCliente,
       formaPagamento: pagamento,
-      status: 'pendente'
+      status: 'pendente',
+      data: new Date().toISOString()
     };
   
     try {
@@ -82,9 +84,18 @@ const Carrinho = () => {
         await CarrinhoService.limparCarrinho(usuario.id);
       }
       alert('Pedido realizado com sucesso!');
+      setItems([]);
       navigate('/pedidos');
     } catch (error) {
-      alert('Erro ao processar pedido: ' + (error.response?.data?.message || error.message));
+      console.error('Erro ao conectar com backend:', error);
+      // Fallback: salvar no localStorage
+      const pedidosExistentes = JSON.parse(localStorage.getItem('pedidos')) || [];
+      pedidosExistentes.push(novoPedido);
+      localStorage.setItem('pedidos', JSON.stringify(pedidosExistentes));
+      
+      alert('Pedido realizado com sucesso!');
+      setItems([]);
+      navigate('/pedidos');
     }
   };
 

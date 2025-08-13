@@ -40,44 +40,29 @@ const Menu = () => {
   const handleAdicionar = async (produto) => {
     const usuario = UsuarioService.getCurrentUser();
     
-    if (!usuario) {
-      alert('Faça login para adicionar produtos ao carrinho');
-      navigate('/entraraluno');
-      return;
-    }
+    const produtoFormatado = {
+      id: Date.now(),
+      nome: produto.nome,
+      preco: Number(produto.preco),
+      quantidade: 1,
+      peso: produto.peso,
+      volume: produto.volume,
+      imagem: produto.imagem,
+    };
 
-    try {
-      await CarrinhoService.adicionarItem({
-        produtoId: produto.id,
-        quantidade: 1,
-        usuarioId: usuario.id
-      });
-      
-      // Fallback para navegação local
-      const produtoFormatado = {
-        id: Date.now(),
-        nome: produto.nome,
-        preco: Number(produto.preco),
-        quantidade: 1,
-        peso: produto.peso,
-        volume: produto.volume,
-        imagem: produto.imagem,
-      };
-      navigate('/carrinho', { state: { novoItem: produtoFormatado } });
-    } catch (error) {
-      console.error('Erro ao adicionar ao carrinho:', error);
-      // Fallback para funcionamento local
-      const produtoFormatado = {
-        id: Date.now(),
-        nome: produto.nome,
-        preco: Number(produto.preco),
-        quantidade: 1,
-        peso: produto.peso,
-        volume: produto.volume,
-        imagem: produto.imagem,
-      };
-      navigate('/carrinho', { state: { novoItem: produtoFormatado } });
+    if (usuario) {
+      try {
+        await CarrinhoService.adicionarItem({
+          produtoId: produto.id,
+          quantidade: 1,
+          usuarioId: usuario.id
+        });
+      } catch (error) {
+        console.error('Erro ao adicionar ao carrinho:', error);
+      }
     }
+    
+    navigate('/carrinho', { state: { novoItem: produtoFormatado } });
   };
 
   const produtosFiltrados = produtos.filter(produto => {
