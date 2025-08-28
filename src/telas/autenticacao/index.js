@@ -2,4 +2,3 @@
 export { default as Login } from './Login';
 export { default as EsqueceuSenha } from './EsqueceuSenha';
 export { default as CadastroAluno } from './CadastroAluno';
-export { default as CadastroEscola } from './CadastroEscola';

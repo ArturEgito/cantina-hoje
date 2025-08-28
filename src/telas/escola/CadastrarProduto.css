@@ -346,6 +346,7 @@
   border-radius: 12px;
   transition: all 0.3s ease;
   background: #fafbfc;
+  align-items: center;
 }
 
 .admin-container .product-item:hover {
@@ -410,6 +411,29 @@
 .admin-container .price {
   color: #059669;
   font-weight: 600;
+}
+
+.admin-container .delete-btn {
+  background: #fee2e2;
+  border: 1px solid #fecaca;
+  color: #dc2626;
+  padding: 0.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 1rem;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.admin-container .delete-btn:hover {
+  background: #fecaca;
+  border-color: #f87171;
+  transform: scale(1.05);
 }
 
 /* Responsividade */

@@ -17,20 +17,20 @@ function CadastroAluno() {
   const mostrarSenha = () => setSenhaVisivel(!senhaVisivel);
   const mostrarConfirmaSenha = () => setConfirmaSenhaVisivel(!confirmaSenhaVisivel);
 
-  const validarFormulario = async (e) => {
+  const validarFormulario = (e) => {
     e.preventDefault();
     if (senha !== confirmaSenha) {
       alert('As senhas não correspondem. Por favor, digite novamente.');
       return;
     }
 
-    try {
-      await UsuarioService.signup(nome, email, senha);
-      alert('Usuário cadastrado com sucesso!');
-      navigate('/entraraluno');
-    } catch (error) {
-      alert('Erro ao cadastrar usuário: ' + (error.response?.data?.message || error.message));
+    if (!nome || !email || !senha) {
+      alert('Por favor, preencha todos os campos.');
+      return;
     }
+
+    alert('Usuário cadastrado com sucesso!');
+    navigate('/telainicial');
   };
 
   return (
@@ -49,21 +49,7 @@ function CadastroAluno() {
           <p>Sua Cantina Delivery</p>
         </div>
 
-        <div className="food-access-buttons">
-          <button
-            type="button"
-            className="btn-access active"
-          >
-            Cadastro Aluno
-          </button>
-          <button
-            type="button"
-            className="btn-access"
-            onClick={() => navigate('/contaescola')}
-          >
-            Cadastro Escola
-          </button>
-        </div>
+
         
         <form onSubmit={validarFormulario} className="food-login-form">
 

@@ -1,6 +1,6 @@
 import { Routes, Route } from "react-router-dom";
 import App from "./App";
-import { CadastroEscola, Login, EsqueceuSenha } from "./telas/autenticacao";
+import { CadastroAluno, Login, EsqueceuSenha } from "./telas/autenticacao";
 import { TelaInicial, Dashboard, PaginaInicial, Pedidos } from "./telas/inicio";
 import { Carrinho, EditarPerfil as EditarPerfilAluno, PagamentoCartao, Menu } from "./telas/aluno";
 import { Funcionarios, Historico, CadastrarProduto, EditarPerfil as EditarPerfilEscola } from "./telas/escola";
@@ -13,8 +13,9 @@ const AppRoutes = () => {
       <Route path="/" element={<PaginaInicial />} />
       <Route path="/app" element={<App />} />
       <Route path="/tab" element={<div>Esta é a página do Aluno (rota /tab)</div>} /> 
-      <Route path="/contaescola" element={<CadastroEscola />} />
+
       <Route path="/entraraluno" element={<Login />} />
+      <Route path="/cadastroaluno" element={<CadastroAluno />} />
       <Route path="/telainicial" element={<TelaInicial />} /> 
       <Route path="/telainicio" element={<Dashboard />} />
       <Route path="/carrinho" element={<Carrinho />} />

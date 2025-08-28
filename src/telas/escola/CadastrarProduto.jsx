@@ -88,6 +88,14 @@ const CadastrarProduto = () => {
     }
   };
 
+  const handleExcluir = (id) => {
+    if (window.confirm('Tem certeza que deseja excluir este produto?')) {
+      const produtosAtualizados = produtos.filter(produto => produto.id !== id);
+      setProdutos(produtosAtualizados);
+      localStorage.setItem('produtos', JSON.stringify(produtosAtualizados));
+    }
+  };
+
   return (
     <div className="admin-container">
       <div className="admin-sidebar">
@@ -267,6 +275,14 @@ const CadastrarProduto = () => {
                         <span className="price">R$ {Number(produto.preco).toFixed(2)}</span>
                       </div>
                     </div>
+                    
+                    <button 
+                      className="delete-btn"
+                      onClick={() => handleExcluir(produto.id)}
+                      title="Excluir produto"
+                    >
+                      🗑️
+                    </button>
                   </div>
                 ))}
               </div>

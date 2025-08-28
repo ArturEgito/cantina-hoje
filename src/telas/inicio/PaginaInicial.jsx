@@ -20,7 +20,7 @@ const PaginaInicial = () => {
           </nav>
           <div className="header-actions">
             <Link to="/entraraluno" className="btn-login">Entrar</Link>
-            <Link to="/contaescola" className="btn-signup">Cadastrar</Link>
+            <Link to="/cadastroaluno" className="btn-signup">Cadastrar</Link>
           </div>
         </div>
       </header>
@@ -30,24 +30,24 @@ const PaginaInicial = () => {
         <div className="hero-content">
           <div className="hero-text">
             <div className="hero-badge">
-              ⭐ #1 Sistema de Cantina Digital
+              ⭐ #1 Sistema Premiado 
             </div>
             <h1 className="hero-title">
-              Transforme sua <span className="highlight">Cantina Escolar</span> 
+              Transformando a <span className="highlight">Cantina Escolar </span> 
               em um <span className="gradient-text">Negócio Digital</span>
             </h1>
             <p className="hero-description">
-              Revolucione a gestão da sua cantina com nossa plataforma completa. 
-              Pedidos online, controle de estoque, relatórios em tempo real e 
+              Revolucionamos a gestão da cantina com nossa plataforma completa. 
+              Pedidos online e 
               muito mais. Aumente suas vendas em até 300%.
             </p>
             <div className="hero-stats">
               <div className="stat">
-                <span className="stat-number">500+</span>
-                <span className="stat-label">Cantinas Ativas</span>
+                <span className="stat-number">1</span>
+                <span className="stat-label">Cantina Ativa</span>
               </div>
               <div className="stat">
-                <span className="stat-number">50k+</span>
+                <span className="stat-number">50+</span>
                 <span className="stat-label">Pedidos/Mês</span>
               </div>
               <div className="stat">
@@ -56,7 +56,7 @@ const PaginaInicial = () => {
               </div>
             </div>
             <div className="hero-actions">
-              <Link to="/contaescola" className="btn-primary">
+              <Link to="/cadastroaluno" className="btn-primary">
                 🚀 Começar Grátis
               </Link>
             </div>
@@ -69,7 +69,7 @@ const PaginaInicial = () => {
                     <span>FinnTech Cantina</span>
                   </div>
                   <div className="app-content">
-                    <div className="menu-item">🍔 Hambúrguer - R$ 15,90</div>
+                    <div className="menu-item">🍔 Salgado - R$ 15,90</div>
                     <div className="menu-item">🥤 Refrigerante - R$ 4,00</div>
                     <div className="menu-item">🍟 Batata Frita - R$ 8,50</div>
                   </div>
@@ -103,21 +103,21 @@ const PaginaInicial = () => {
           </div>
           <div className="feature-card">
             <div className="feature-icon">💳</div>
-            <h3 className="feature-title">Pagamentos Digitais</h3>
+            <h3 className="feature-title">Pagamentos</h3>
             <p className="feature-description">
               PIX, cartão e dinheiro. Controle total das transações em tempo real
             </p>
           </div>
           <div className="feature-card">
             <div className="feature-icon">📊</div>
-            <h3 className="feature-title">Relatórios Inteligentes</h3>
+            <h3 className="feature-title">Controle de Vendas</h3>
             <p className="feature-description">
               Dashboards completos com vendas, produtos mais vendidos e análises
             </p>
           </div>
           <div className="feature-card">
             <div className="feature-icon">📦</div>
-            <h3 className="feature-title">Gestão de Estoque</h3>
+            <h3 className="feature-title">Gestão de Produtos</h3>
             <p className="feature-description">
               Controle automático de produtos, alertas de estoque baixo
             </p>
@@ -151,7 +151,7 @@ const PaginaInicial = () => {
                 <div className="benefit-icon">🚀</div>
                 <div className="benefit-content">
                   <h4>Aumento de 300% nas Vendas</h4>
-                  <p>Cantinas parceiras aumentaram faturamento em média 300% no primeiro ano com pedidos online e sistema de fidelidade integrado</p>
+                  <p>A cantina do ITB Belval aumentou o faturamento em média 300% no primeiro ano com pedidos online e sistema de fidelidade integrado</p>
                 </div>
               </div>
               <div className="benefit-item">
@@ -165,21 +165,20 @@ const PaginaInicial = () => {
                 <div className="benefit-icon">💎</div>
                 <div className="benefit-content">
                   <h4>Tecnologia Premium Gratuita</h4>
-                  <p>Sistema completo com IA, analytics avançados e automação - tudo gratuito por 1 ano completo para novos usuários</p>
+                  <p>Sistema completo - tudo gratuito</p>
                 </div>
               </div>
               <div className="benefit-item">
                 <div className="benefit-icon">🎯</div>
                 <div className="benefit-content">
                   <h4>Gestão Inteligente 24/7</h4>
-                  <p>Dashboard em tempo real, alertas automáticos de estoque, relatórios de vendas e insights de comportamento dos clientes</p>
+                  <p>Cotrole em tempo real, alertas automáticos de estoque, relatórios de vendas e insights de comportamento dos clientes</p>
                 </div>
               </div>
               <div className="benefit-item">
                 <div className="benefit-icon">🛡️</div>
                 <div className="benefit-content">
-                  <h4>Segurança Bancária Total</h4>
-                  <p>Pagamentos criptografados, conformidade PCI DSS, backup automático e proteção contra fraudes integrada</p>
+                  <h4>Segurança Total</h4>
                 </div>
               </div>
               <div className="benefit-item">
@@ -224,7 +223,7 @@ const PaginaInicial = () => {
               <div className="author-avatar">👩‍🏫</div>
               <div className="author-info">
                 <span className="author-name">Maria Silva</span>
-                <span className="author-role">Diretora - Colégio São Paulo</span>
+                <span className="author-role">Diretora - ITB Belval</span>
               </div>
             </div>
           </div>
@@ -236,7 +235,7 @@ const PaginaInicial = () => {
               <div className="author-avatar">👨‍💼</div>
               <div className="author-info">
                 <span className="author-name">João Santos</span>
-                <span className="author-role">Gestor - Escola Moderna</span>
+                <span className="author-role">Gestor - ITB Belval</span>
               </div>
             </div>
           </div>
@@ -248,7 +247,7 @@ const PaginaInicial = () => {
               <div className="author-avatar">👩‍🍳</div>
               <div className="author-info">
                 <span className="author-name">Ana Costa</span>
-                <span className="author-role">Proprietária - Cantina da Ana</span>
+                <span className="author-role">Coordenadora - ITB Belval</span>
               </div>
             </div>
           </div>
@@ -276,7 +275,7 @@ const PaginaInicial = () => {
               <li>✅ Pagamentos básicos</li>
               <li>✅ Suporte por email</li>
             </ul>
-            <Link to="/contaescola" className="plan-button basic">
+            <Link to="/cadastroaluno" className="plan-button basic">
               Começar Grátis
             </Link>
           </div>
@@ -296,7 +295,7 @@ const PaginaInicial = () => {
               <li>✅ Suporte prioritário</li>
               <li>✅ App personalizado</li>
             </ul>
-            <Link to="/contaescola" className="plan-button professional">
+            <Link to="/cadastroaluno" className="plan-button professional">
               Escolher Plano
             </Link>
           </div>
@@ -315,7 +314,7 @@ const PaginaInicial = () => {
               <li>✅ Suporte 24/7</li>
               <li>✅ Consultoria dedicada</li>
             </ul>
-            <Link to="/contaescola" className="plan-button enterprise">
+            <Link to="/cadastroaluno" className="plan-button enterprise">
               Começar Grátis
             </Link>
           </div>
@@ -326,14 +325,14 @@ const PaginaInicial = () => {
       <section className="cta-section">
         <div className="cta-content">
           <h2 className="cta-title">
-            Pronto para revolucionar sua cantina?
+            Pronto para agilizar a sua vida?
           </h2>
           <p className="cta-description">
-            Junte-se a centenas de cantinas que já transformaram seu negócio
+            Junte-se a cantina do Belval 
           </p>
           <div className="cta-actions">
-            <Link to="/contaescola" className="btn-cta-primary">
-              🎉 Aproveitar Oferta - 1 Ano Grátis
+            <Link to="/cadastroaluno" className="btn-cta-primary">
+              🎉 Aproveitar Oferta
             </Link>
           </div>
         </div>
